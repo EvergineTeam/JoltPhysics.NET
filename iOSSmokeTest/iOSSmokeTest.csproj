@@ -1,8 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0-ios</TargetFramework>
-    <SupportedOSPlatformVersion>12.2</SupportedOSPlatformVersion>
+    <TargetFramework>net11.0-ios</TargetFramework>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <!--
+      The iOS 27 SDK refuses to build an app without a UIKit scene manifest (MT7199), because iOS 27
+      will not launch one. This app is built and its binary inspected, never launched.
+    -->
+    <ValidateSceneManifest>false</ValidateSceneManifest>
     <OutputType>Exe</OutputType>
     <Nullable>disable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -11,14 +16,15 @@
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
 
     <!--
-      12.2 because the SDK refuses anything lower: "The SupportedOSPlatformVersion value '12.0'
-      in the project file is lower than the minimum value '12.2'."
+      15.0 because the SDK refuses anything lower: .NET 11 for iOS raised the floor from 12.2
+      ("The SupportedOSPlatformVersion value '12.2' in the project file is lower than the
+      minimum value '15.0'").
 
       Two different floors, and copying one for the other is what produced that error. 12.0 is
       JoltPhysicsC's deployment target, which is what the archive is *built* for, and it can be
       that low because its sources never reach the C++20 atomic waits that force CesiumC to 14.0.
-      12.2 is the minimum .NET for iOS allows an *application* to declare. An archive built for
-      12.0 links into an application targeting 12.2 without complaint.
+      15.0 is the minimum .NET for iOS allows an *application* to declare. An archive built for
+      12.0 links into an application targeting a later version without complaint.
     -->
 
     <!--

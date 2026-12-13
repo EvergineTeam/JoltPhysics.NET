@@ -21,8 +21,8 @@ jobs:
       generator-project: "JoltPhysicsGen/JoltPhysicsGen.csproj"
       generator-name: "JoltPhysicsGen"
       binding-project: "Evergine.Bindings.JoltPhysics/Evergine.Bindings.JoltPhysics.csproj"
-      target-framework: "net10.0"
-      dotnet-version: "10.x"
+      target-framework: "net11.0"
+      dotnet-version: "11.x"
       # Windows, because the libclang that CppAst loads from its NuGet package cannot
       # resolve system headers on the Linux runner: parsing common.h fails at
       # `#include <stdint.h>`. That failure was invisible until the generator started
@@ -31,7 +31,7 @@ jobs:
       runner-os: windows-latest
       runtime-identifier: "win-x64"
       build-configuration: "Release"
-      # Multi-targets net10.0-ios, so even the net10.0 build needs the iOS workload restored.
+      # Multi-targets net11.0-ios, so even the net11.0 build needs the iOS workload restored.
       restore-workloads: true
       nuget-artifacts: ${{ inputs.publish-artifacts || false }}
       revision: ${{ github.run_number }}
