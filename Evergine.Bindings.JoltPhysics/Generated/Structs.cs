@@ -499,7 +499,6 @@ namespace Evergine.Bindings.JoltPhysics
 		public float MinVelocityForRestitution;
 		public float TimeBeforeSleep;
 		public float PointVelocitySleepThreshold;
-		public int DeterministicSimulation;
 		public int ConstraintWarmStart;
 		public int UseBodyPairContactCache;
 		public int UseManifoldReduction;
