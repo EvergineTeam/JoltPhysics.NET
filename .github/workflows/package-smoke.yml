@@ -242,7 +242,7 @@ jobs:
         run: |
           set -euo pipefail
           dotnet publish -c Release -p:JoltPhysicsVersion="$JOLT_VERSION"
-          node bin/Release/net11.0/browser-wasm/AppBundle/main.mjs
+          node bin/Release/net11.0/publish/wwwroot/main.mjs
 
   # The only thing in this repository that can say whether the package works on iOS.
   #
