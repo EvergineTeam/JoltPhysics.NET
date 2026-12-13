@@ -5,7 +5,7 @@ toolbox: 1.22.0
 package:
   id: Evergine.Bindings.JoltPhysics
   project: Evergine.Bindings.JoltPhysics/Evergine.Bindings.JoltPhysics.csproj
-  target-framework: net10.0
+  target-framework: net11.0
   # Windows: CppAst's libclang cannot resolve <stdint.h> on the Linux runner, so parsing
   # common.h aborts and the binding is generated from an incomplete compilation.
   runtime-identifier: win-x64

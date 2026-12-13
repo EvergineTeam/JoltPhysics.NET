@@ -26,7 +26,7 @@ jobs:
     uses: EvergineTeam/Evergine.Bindings/.github/workflows/binding-api-gate.yml@v1
     with:
       binding-project: "Evergine.Bindings.JoltPhysics/Evergine.Bindings.JoltPhysics.csproj"
-      dotnet-version: "10.x"
+      dotnet-version: "11.x"
       # Windows, same reason as CI and CD: the parse aborts on Linux, and a partial
       # surface compared against a full one reads as a large removal.
       runner-os: windows-latest
