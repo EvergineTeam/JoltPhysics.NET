@@ -6,6 +6,9 @@ This repository contains low-level bindings for [JoltPhysics](https://github.com
 [![CD](https://github.com/EvergineTeam/JoltPhysics.NET/actions/workflows/CD.yml/badge.svg)](https://github.com/EvergineTeam/JoltPhysics.NET/actions/workflows/CD.yml)
 [![Nuget](https://img.shields.io/nuget/v/Evergine.Bindings.JoltPhysics?logo=nuget)](https://www.nuget.org/packages/Evergine.Bindings.JoltPhysics)
 
+> Targets .NET 11 (`net11.0`). On .NET 10, stay on `Evergine.Bindings.JoltPhysics` 2026.12.13.42, the last version built for it.
+> .NET 11 apps need iOS 15.0 or later (built with Xcode 27.2) and Android API 24 or later.
+
 ## Purpose
 
 [JoltPhysics](https://github.com/jrouwe/JoltPhysics) is a high-performance, multi-core friendly rigid body physics engine written in C++. JoltPhysicsC provides a pure C API layer, and this repository auto-generates .NET P/Invoke bindings from those C headers using [CppAst](https://github.com/xoofx/CppAst.NET).
